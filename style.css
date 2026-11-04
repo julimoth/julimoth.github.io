@@ -1,0 +1,144 @@
+
+:root {
+  --bg: #F2EBE1;
+  --text: #42453E;
+  --muted: #5b6675;
+  --accent: #687fb5;
+  --line: #515C3C;
+
+  --font-head: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #42453E;
+    --text: #F2EBE1;
+    --muted: #9aa5b4;
+    --accent: #687fb5;
+    --line: #515C3C;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main, .site-header, .site-footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover { color: var(--accent); }
+
+/* Headings */
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 500; }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+
+/* Sections */
+section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+section.intro { border-top: none; padding-top: 3rem; }
+.intro p { max-width: 36rem; }
+.links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+/* Projects */
+.project { margin-bottom: 1.75rem; }
+.project p { margin: 0 0 0.25rem; }
+.project .meta { color: var(--muted); font-size: 0.95rem; }
+
+/* Footer */
+.site-footer {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* CV page: wider column and PDF viewer */
+main.wide { max-width: 60rem; }
+
+.pdf-viewer {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 32rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+.wide-header, main.wide ~ .site-footer { max-width: 60rem; }
+
+/* Headshot on the home page */
+section.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.intro-text { flex: 1 1 22rem; }
+
+.headshot {
+  flex: 0 0 auto;
+  width: 8rem;
+  height: 12rem;
+  object-fit: cover;        /* crops non-square photos instead of squashing them */
+  border-radius: 0;       /* use 4px for a rounded square instead */
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+/* On narrow screens, put the photo above the text */
+@media (max-width: 36rem) {
+  .headshot { order: -1; width: 9rem; height: 9rem; }
+}

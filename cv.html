@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV – Your Name</title>
+  <meta name="description" content="Curriculum vitae of Your Name.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header wide-header">
+    <a class="brand" href="index.html">Your Name</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="cv.html" aria-current="page">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <section class="intro">
+      <h1>Curriculum vitae</h1>
+      <p class="links">
+        <a href="assets/cv.pdf" download>Download PDF</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+      </p>
+    </section>
+
+    <!-- PDF viewer. Your browser's built-in PDF reader is used. -->
+    <object class="pdf-viewer" data="assets/cv.pdf#view=FitH" type="application/pdf" aria-label="CV as a PDF">
+      <!-- Fallback: shown when the browser can't display PDFs inline (common on phones) -->
+      <p>Your browser can’t display the PDF here.
+        <a href="assets/cv.pdf">Download my CV (PDF)</a> instead.</p>
+    </object>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Your Name. Built with plain HTML and hosted on GitHub Pages.</p>
+  </footer>
+</body>
+</html>
